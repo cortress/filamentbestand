@@ -203,7 +203,7 @@ Eigener Tab mit derselben Tabelle wie Filament (Suche, Filter, Sortierung, Auswa
 (automatisch gewählt, wenn das Lager leer ist). Typ, Farbe, Hersteller und kg/Rolle werden direkt eingegeben (mit Vorschlagslisten).
 Standardmäßig wird zusätzlich ein Eintrag in der Filamentliste mit **0 Rollen** angelegt (bzw. ein vorhandener gleicher Eintrag verwendet),
 damit die Sorte im Bestand auftaucht und nachbestellt werden kann; abwählbar. Es wird nichts vom Lager abgebucht.
-Die Schnellwahl der Restmenge (100/75/50/25/10 %) bleibt jetzt erhalten; vorbelegt wird nur beim Wechsel der Rolle.
+Die Schnellwahl der Restmenge (100/75/50/25/10 %) bleibt jetzt erhalten; vorbelegt wird nur beim Wechsel der Rolle – und nur, solange im Dialog noch keine Restmenge per Schnellwahl oder Regler gesetzt wurde (Reihenfolge egal: erst Restmenge, dann Rolle wählen geht auch). Der gewählte Schnellwahl-Knopf ist farbig hervorgehoben.
 
 ## 10. Bestellungen
 

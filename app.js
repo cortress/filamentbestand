@@ -1589,7 +1589,7 @@
   };
 
   const Use = {
-    mode: 'load', editId: null,
+    mode: 'load', editId: null, restSet: false,
     placeOptions(currentId) {
       const opts = [`<option value="">Regal – nicht im Drucker</option>`];
       for (const p of db.drucker) {
@@ -1602,7 +1602,7 @@
     },
     openLoad({ src = '', place = '' }) {
       if (!key) return;
-      this.mode = 'load'; this.editId = null;
+      this.mode = 'load'; this.editId = null; this.restSet = false;
       const shelf = db.inUse.filter(u => !u.drucker), stock = db.filamente.filter(f => f.rollen > 0).sort((a, b) => label(a).localeCompare(label(b), 'de'));
       $('#useTitle').textContent = 'Rolle einlegen / öffnen';
       $('#useHead').innerHTML = '';
@@ -1625,7 +1625,7 @@
     },
     openEdit(id) {
       const u = db.inUse.find(x => x.id === id); if (!u) return;
-      this.mode = 'edit'; this.editId = id;
+      this.mode = 'edit'; this.editId = id; this.restSet = false;
       $('#useTitle').textContent = 'Geöffnete Rolle';
       $('#useHead').innerHTML = `${swatch(u)}<b>${esc(useLabel(u))}</b><small>${esc(placeText(u))}${u.geoeffnet ? ' · geöffnet ' + new Date(u.geoeffnet).toLocaleDateString('de-DE') : ''}</small>`;
       $('#useSrcWrap').hidden = true; $('#useSrc').required = false; $('#useSrc').innerHTML = ''; this.toggleNew();
@@ -1648,9 +1648,10 @@
       if (v === 'new') return { kgProRolle: num($('#useForm').elements.nKg.value) || 1 };
       return v.startsWith('u:') ? db.inUse.find(x => x.id === v.slice(2)) : db.filamente.find(x => x.id === v.slice(2));
     },
-    /** Restmenge nur beim Wechsel der Rolle vorbelegen (neue Rolle 100 %, angebrochene ihr Stand) */
+    /** Restmenge beim Wechsel der Rolle vorbelegen (neue Rolle 100 %, angebrochene ihr Stand) –
+     *  aber nie eine Restmenge überschreiben, die im Dialog schon per Schnellwahl/Regler gesetzt wurde. */
     presetRest() {
-      if (this.mode !== 'load') return;
+      if (this.mode !== 'load' || this.restSet) return;
       const v = $('#useSrc').value || '';
       $('#useRest').value = v.startsWith('u:') ? (db.inUse.find(x => x.id === v.slice(2))?.rest ?? 100) : 100;
       this.syncRest();
@@ -1658,6 +1659,7 @@
     syncRest() {
       const it = this.srcItem(), r = +$('#useRest').value;
       $('#useRestOut').textContent = r;
+      document.querySelectorAll('#useQuick [data-r]').forEach(b => b.classList.toggle('on', +b.dataset.r === r));
       $('#useRestKg').textContent = it ? `${fmt(r / 100 * it.kgProRolle * 1000, 0)} g von ${fmt(it.kgProRolle * 1000, 0)} g` : '';
     },
     /** Belegten Platz freimachen (Rolle ins Regal) */
@@ -1729,8 +1731,8 @@
     },
     bind() {
       $('#useSrc').addEventListener('change', () => this.presetRest());
-      $('#useRest').addEventListener('input', () => this.syncRest());
-      $('#useQuick').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { $('#useRest').value = b.dataset.r; this.syncRest(); } });
+      $('#useRest').addEventListener('input', () => { this.restSet = true; this.syncRest(); });
+      $('#useQuick').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { this.restSet = true; $('#useRest').value = b.dataset.r; this.syncRest(); } });
       $('#useForm').addEventListener('submit', e => { if (e.submitter?.value === 'ok' && this.save() === false) e.preventDefault(); });
       $('#useSrc').addEventListener('change', () => this.toggleNew());
       $('#useForm').elements.nKg.addEventListener('input', () => this.syncRest());
