@@ -270,6 +270,8 @@ Licht weich und mehrschichtig (Neon-Glow nur für die Headline am Sperrbildschir
 Radien als Tokens (Pill 999 · Panel 28 · Karte 20 · klein 12); verschachtelte Rundungen folgen `r_innen = r_außen − Abstand`
 (Dialog 28/20 → Kästen 8; Drucker-Karte 28/16 → AMS-Plätze 12). Schrift *Instrument Sans* (Google Fonts, Fallback System-UI).
 Alle Farben/Radien/Schatten als CSS-Variablen in `styles.css` (`:root`).
+Icons: eigenes Outline-Set als SVG-Sprite in `index.html` (`<symbol id="i-…">`, 16er-Raster, Strich 1.8, `currentColor`),
+im Code über `ic('name')` – keine Emojis mehr in Buttons/Markierungen. Icon-Buttons rund, Icon per Grid mittig.
 
 **Preise in Bestellungen:** Das Feld heißt *Stückpreis*; Positionswert = Menge × Stückpreis, daraus Bestellsumme und
 Kennzahl „Offener Wert“ (stornierte Positionen zählen nicht).

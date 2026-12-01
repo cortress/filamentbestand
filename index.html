@@ -22,6 +22,26 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.5 4.5h11M6.5 4.5V2.5h3v2M4 4.5l.7 9h6.6l.7-9M6.8 7v4M9.2 7v4"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 16 16"><path d="M10.5 2.5l3 3L6 13H3v-3zM9 4l3 3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 16 16"><path d="M1.5 2.5h2l1.6 7.5h7l1.4-5.5H4.3"/><circle cx="6" cy="13" r="1"/><circle cx="11.5" cy="13" r="1"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 16 16"><path d="M2 5.5a1 1 0 0 1 1-1h2l1-1.5h4l1 1.5h2a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><circle cx="8" cy="8.5" r="2.4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 16 16"><rect x="2.5" y="2" width="11" height="12" rx="2"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 16 16"><path d="M13.6 4.6a3.4 3.4 0 0 1-4.4 4.1l-4.6 4.6a1.4 1.4 0 0 1-2-2l4.6-4.6a3.4 3.4 0 0 1 4.1-4.4L9.4 4.2l.6 1.8 1.8.6z"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 16 16"><path d="M3.5 1.5h9v13l-1.5-1-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1zM6 5h4M6 7.5h4M6 10h2.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 16 16"><path d="M8.5 2H13a1 1 0 0 1 1 1v4.5L7.5 14 2 8.5z"/><circle cx="11" cy="5" r="1"/></symbol>
+    <symbol id="i-image" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="6" cy="6.5" r="1.2"/><path d="M2.5 12l3.5-3.5 2.5 2.5 2-2 3 3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 2.2l6.2 11H1.8zM8 6.5v3M8 11.6v.1"/></symbol>
+    <symbol id="i-box" viewBox="0 0 16 16"><path d="M2.5 5L8 2l5.5 3v6L8 14l-5.5-3zM2.5 5L8 8l5.5-3M8 8v6"/></symbol>
+    <symbol id="i-load" viewBox="0 0 16 16"><path d="M8 3l5 5.5H3zM3 12.5h10"/></symbol>
+    <symbol id="i-barcode" viewBox="0 0 16 16"><path d="M2 3.5v9M4.5 3.5v9M6.5 3.5v9M9 3.5v9M11 3.5v9M14 3.5v9"/></symbol>
+  </svg>
   <!-- SPERRBILDSCHIRM -->
   <div class="lock" id="lock">
     <form class="lock-card" id="lockForm" autocomplete="on">
@@ -91,8 +111,8 @@
         </select>
         <label class="toggle"><input type="checkbox" id="fKnapp"> <span>Nur knapp</span></label>
         <button class="btn ghost" id="btnReset" title="Filter zurücksetzen">Filter löschen</button>
-        <button class="btn" id="btnScan" title="Lieferschein oder Etikett fotografieren">📷 Aus Foto</button>
-        <button class="btn primary" id="btnAdd" title="Neues Filament (Taste N)">+ Filament</button>
+        <button class="btn" id="btnScan" title="Lieferschein oder Etikett fotografieren"><svg class="i"><use href="#i-camera"/></svg><span>Aus Foto</span></button>
+        <button class="btn primary" id="btnAdd" title="Neues Filament (Taste N)"><svg class="i"><use href="#i-plus"/></svg><span>Filament</span></button>
       </div>
       <div class="chips" id="gruppenChips"></div>
 
@@ -120,16 +140,16 @@
         </table>
         <p class="empty" id="empty" hidden>Keine Filamente gefunden.</p>
       </div>
-      <button class="fab" id="fab" aria-label="Filament hinzufügen">+</button>
-      <button class="fab fab-2" id="fabScan" aria-label="Aus Foto hinzufügen">📷</button>
+      <button class="fab" id="fab" aria-label="Filament hinzufügen"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button class="fab fab-2" id="fabScan" aria-label="Aus Foto hinzufügen"><svg class="i"><use href="#i-camera"/></svg></button>
       <div class="bulkbar" id="bulkbar" hidden>
         <span class="bulk-count"><b id="bulkCount">0</b> ausgewählt</span>
         <button class="btn" data-bulk="dec" title="Je eine Rolle verbraucht">−1<span class="lg"> Rolle</span></button>
         <button class="btn" data-bulk="inc" title="Je eine Rolle hinzugefügt">+1<span class="lg"> Rolle</span></button>
-        <button class="btn" data-bulk="shop" title="Auf die Einkaufsliste setzen">📝<span class="lg"> Einkaufsliste</span></button>
-        <button class="btn" data-bulk="order" title="Ausgewählte nachbestellen">🛒<span class="lg"> Bestellen</span></button>
+        <button class="btn" data-bulk="shop" title="Auf die Einkaufsliste setzen"><svg class="i"><use href="#i-list"/></svg><span class="lg">Einkaufsliste</span></button>
+        <button class="btn" data-bulk="order" title="Ausgewählte nachbestellen"><svg class="i"><use href="#i-cart"/></svg><span class="lg">Bestellen</span></button>
         <button class="btn danger" data-bulk="del">Löschen</button>
-        <button class="btn ghost" data-bulk="clear" aria-label="Auswahl aufheben">✕</button>
+        <button class="btn ghost" data-bulk="clear" aria-label="Auswahl aufheben"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
     </section>
 
@@ -138,8 +158,8 @@
       <div class="kpis" id="kpiInUse"></div>
       <div class="toolbar">
         <p class="hint grow">Geöffnete Rollen im AMS bzw. an den Druckern. Antippen eines Platzes: Rolle einlegen oder Restmenge aktualisieren.</p>
-        <button class="btn" id="btnPrinters">⚙ Drucker verwalten</button>
-        <button class="btn primary" id="btnUseNew">+ Rolle einlegen</button>
+        <button class="btn" id="btnPrinters"><svg class="i"><use href="#i-gear"/></svg><span>Drucker verwalten</span></button>
+        <button class="btn primary" id="btnUseNew"><svg class="i"><use href="#i-plus"/></svg><span>Rolle einlegen</span></button>
       </div>
       <div class="printer-grid" id="printerGrid"></div>
       <div class="card shelf-card">
@@ -153,11 +173,11 @@
       <div class="kpis" id="kpiOrders"></div>
       <div class="card shop" id="shopCard">
         <div class="shop-head">
-          <h3>📝 Einkaufsliste <span class="unit" id="shopCount"></span></h3>
+          <h3><span class="h-ic"><svg class="i"><use href="#i-list"/></svg>Einkaufsliste</span> <span class="unit" id="shopCount"></span></h3>
           <button class="btn ghost" type="button" id="shopLow" hidden></button>
         </div>
         <form id="shopForm" class="shop-form" autocomplete="off">
-          <label>Art<select name="kat"><option value="zubehoer">🔧 Zubehör</option><option value="filamente">Filament</option><option value="resin">Resin</option></select></label>
+          <label>Art<select name="kat"><option value="zubehoer">Zubehör</option><option value="filamente">Filament</option><option value="resin">Resin</option></select></label>
           <label class="w2"><span id="shopTypLbl">Artikel</span><input name="typ" required autocomplete="off" enterkeyhint="done"></label>
           <label class="nz">Farbe<input name="farbe" list="odlFarbe" autocomplete="off"></label>
           <label>Hersteller<input name="hersteller" list="odlHersteller" autocomplete="off"></label>
@@ -165,14 +185,14 @@
           <label class="n nz">Inhalt<input name="kg" type="number" min="0.05" step="0.05" inputmode="decimal" placeholder="kg/Rolle"></label>
           <label>Art.-Nr.<input name="artnr" autocomplete="off" placeholder="optional"></label>
           <label>Notiz / Link<input name="notiz" autocomplete="off" placeholder="optional"></label>
-          <div class="shop-btns"><button class="btn ghost" type="button" id="shopCancelEdit" hidden>Abbrechen</button><button class="btn primary" id="shopSubmit">+ Hinzufügen</button></div>
+          <div class="shop-btns"><button class="btn ghost" type="button" id="shopCancelEdit" hidden>Abbrechen</button><button class="btn primary" id="shopSubmit"><svg class="i"><use href="#i-plus"/></svg><span>Hinzufügen</span></button></div>
         </form>
         <div class="shop-list" id="shopList"></div>
         <div class="row shop-actions" id="shopActions" hidden>
           <button class="btn ghost" type="button" id="shopSelAll">Alle auswählen</button>
-          <button class="btn ghost" type="button" id="shopCopy">📋 Liste kopieren</button>
+          <button class="btn ghost" type="button" id="shopCopy"><svg class="i"><use href="#i-copy"/></svg><span>Liste kopieren</span></button>
           <select id="shopToOrder" aria-label="Zu offener Bestellung hinzufügen"></select>
-          <button class="btn primary" type="button" id="shopToNew">🛒 Alle bestellen</button>
+          <button class="btn primary" type="button" id="shopToNew"><svg class="i"><use href="#i-cart"/></svg><span>Alle bestellen</span></button>
         </div>
       </div>
       <h3 class="section-title">Bestellungen</h3>
@@ -183,7 +203,7 @@
           <label><input type="radio" name="ordFilter" value="alle"><span>Alle</span></label>
         </div>
         <input type="search" id="ordQ" placeholder="Suchen (Lieferant, Nr., Typ, Farbe …)" autocomplete="off">
-        <button class="btn primary" id="btnOrderNew">+ Bestellung</button>
+        <button class="btn primary" id="btnOrderNew"><svg class="i"><use href="#i-plus"/></svg><span>Bestellung</span></button>
       </div>
       <div class="order-list" id="orderList"></div>
     </section>
@@ -282,7 +302,7 @@
   <!-- DIALOG -->
   <dialog id="dlg">
     <form method="dialog" id="itemForm" class="form">
-      <div class="dlg-head full"><h2 id="dlgTitle">Filament</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
+      <div class="dlg-head full"><h2 id="dlgTitle">Filament</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Schließen"><svg class="i"><use href="#i-x"/></svg></button></div>
       <label>Typ <span class="combo" data-field="typ"></span></label>
       <label class="f-fil">Sorte (Gruppe) <span class="combo" data-field="gruppe"></span></label>
       <label>Farbe <span class="combo" data-field="farbe"></span></label>
@@ -311,7 +331,7 @@
   <!-- ROLLE EINLEGEN / REST -->
   <dialog id="useDlg">
     <form method="dialog" id="useForm" class="form one">
-      <div class="dlg-head"><h2 id="useTitle">Rolle einlegen</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
+      <div class="dlg-head"><h2 id="useTitle">Rolle einlegen</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Schließen"><svg class="i"><use href="#i-x"/></svg></button></div>
       <div class="use-head" id="useHead"></div>
       <label id="useSrcWrap">Rolle <select name="src" id="useSrc" required></select></label>
       <fieldset class="use-new" id="useNew" hidden>
@@ -340,7 +360,7 @@
 
   <dialog id="orderDlg" class="wide">
     <form method="dialog" id="orderForm" class="form">
-      <div class="dlg-head full"><h2 id="orderTitle">Bestellung erfassen</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
+      <div class="dlg-head full"><h2 id="orderTitle">Bestellung erfassen</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Schließen"><svg class="i"><use href="#i-x"/></svg></button></div>
       <label>Lieferant / Shop <input name="lieferant" list="odlLieferant" autocomplete="off" placeholder="z. B. 3DJake, Amazon"></label>
       <label>Bestell-Nr. <input name="bestellnr" autocomplete="off"></label>
       <label>Bestellt am <input type="date" name="bestellt"></label>
@@ -350,8 +370,8 @@
         <h3 class="pos-title">Positionen</h3>
         <div id="orderPos" class="opos-list"></div>
         <div class="row">
-          <button class="btn" type="button" id="orderAddPos">+ Position</button>
-          <details class="from-shop" id="orderFromShop" hidden><summary class="btn"><span>📝 Aus Einkaufsliste (<span id="orderShopCount">0</span>)</span></summary><div class="chips" id="orderShopList"></div></details>
+          <button class="btn" type="button" id="orderAddPos"><svg class="i"><use href="#i-plus"/></svg><span>Position</span></button>
+          <details class="from-shop" id="orderFromShop" hidden><summary class="btn"><svg class="i"><use href="#i-list"/></svg><span>Aus Einkaufsliste (<span id="orderShopCount">0</span>)</span></summary><div class="chips" id="orderShopList"></div></details>
         </div>
       </div>
       <p class="hint small full" id="orderSum"></p>
@@ -367,10 +387,10 @@
 
   <dialog id="printerDlg">
     <form method="dialog" id="printerForm" class="form one">
-      <div class="dlg-head"><h2>Drucker verwalten</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
+      <div class="dlg-head"><h2>Drucker verwalten</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Schließen"><svg class="i"><use href="#i-x"/></svg></button></div>
       <p class="hint small">Je Drucker die Anzahl der AMS-Plätze (4 je AMS, 0 ohne AMS) und ob es eine externe Spule gibt.</p>
       <div id="printerRows" class="printer-rows"></div>
-      <button class="btn" type="button" id="printerAdd">+ Drucker</button>
+      <button class="btn" type="button" id="printerAdd"><svg class="i"><use href="#i-plus"/></svg><span>Drucker</span></button>
       <div class="row end">
         <button class="btn ghost" value="cancel" formnovalidate>Abbrechen</button>
         <button class="btn primary" value="ok">Speichern</button>
@@ -381,19 +401,19 @@
   <!-- FOTO-ERFASSUNG -->
   <dialog id="scanDlg" class="wide">
     <div class="scan">
-      <div class="dlg-head"><h2>Aus Foto hinzufügen</h2><button class="iconbtn" id="scanClose" aria-label="Schließen">✕</button></div>
+      <div class="dlg-head"><h2>Aus Foto hinzufügen</h2><button class="iconbtn" id="scanClose" aria-label="Schließen"><svg class="i"><use href="#i-x"/></svg></button></div>
       <div id="scanStep1">
         <div class="seg" role="radiogroup" aria-label="Art des Fotos">
-          <label><input type="radio" name="scanMode" value="lieferschein" checked><span>🧾 Lieferschein<small>mehrere Positionen</small></span></label>
-          <label><input type="radio" name="scanMode" value="etikett"><span>🏷️ Etikett<small>eine Rolle je Foto</small></span></label>
+          <label><input type="radio" name="scanMode" value="lieferschein" checked><span><b class="seg-t"><svg class="i"><use href="#i-receipt"/></svg>Lieferschein</b><small>mehrere Positionen</small></span></label>
+          <label><input type="radio" name="scanMode" value="etikett"><span><b class="seg-t"><svg class="i"><use href="#i-tag"/></svg>Etikett</b><small>eine Rolle je Foto</small></span></label>
         </div>
         <div class="seg small" id="engineSeg" role="radiogroup" aria-label="Erkennung">
           <label><input type="radio" name="engine" value="local" checked><span>Lokal (Texterkennung)</span></label>
           <label><input type="radio" name="engine" value="ai"><span>KI (Claude)</span></label>
         </div>
         <div class="row scan-pick">
-          <label class="btn primary big">📷 Foto aufnehmen<input type="file" id="scanCam" accept="image/*" capture="environment" hidden></label>
-          <label class="btn big">🖼️ Bilder wählen<input type="file" id="scanFiles" accept="image/*" multiple hidden></label>
+          <label class="btn primary big"><svg class="i"><use href="#i-camera"/></svg><span>Foto aufnehmen</span><input type="file" id="scanCam" accept="image/*" capture="environment" hidden></label>
+          <label class="btn big"><svg class="i"><use href="#i-image"/></svg><span>Bilder wählen</span><input type="file" id="scanFiles" accept="image/*" multiple hidden></label>
         </div>
         <p class="hint small">Tipp: Foto gerade von oben, gut ausgeleuchtet, Text formatfüllend – Schräglage und Drehung werden automatisch ausgeglichen. Bei Etiketten den <b>Barcode/QR-Code mit aufs Foto</b>: Einmal bestätigt, wird dieselbe Rolle beim nächsten Mal sofort erkannt. Mehrere Fotos auf einmal sind möglich.</p>
         <div class="progress" id="scanProgress" hidden><div class="bar-in"></div><span></span></div>
@@ -403,7 +423,7 @@
         <p class="hint small" id="scanInfo"></p>
         <div class="scan-list" id="scanList"></div>
         <div class="row">
-          <button class="btn ghost" id="scanAddRow">+ Zeile</button>
+          <button class="btn ghost" id="scanAddRow"><svg class="i"><use href="#i-plus"/></svg><span>Zeile</span></button>
           <button class="btn ghost" id="scanRaw">Erkannten Text zeigen</button>
         </div>
         <pre class="rawtext" id="scanRawText" hidden></pre>

@@ -50,6 +50,8 @@
   const restKg = u => (num(u.rest) / 100) * num(u.kgProRolle);
   const isLow = f => num(f.mindestbestand) > 0 && num(f.rollen) <= num(f.mindestbestand);
   const label = f => [f.typ, f.farbe].filter(Boolean).join(' · ') + (f.hersteller ? ` (${f.hersteller})` : '');
+  /** Outline-Icon aus dem Sprite in index.html (Strich 1.8, übernimmt die Textfarbe) */
+  const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const clone = o => (typeof structuredClone === 'function' ? structuredClone(o) : JSON.parse(JSON.stringify(o)));
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* voll/privat */ } };
@@ -538,7 +540,7 @@
     $('#tbody').innerHTML = list.map(f => `
       <tr data-id="${esc(f.id)}" class="${isLow(f) ? 'low' : ''} ${f.rollen === 0 ? 'zero' : ''} ${selected.has(f.id) ? 'selected' : ''}">
         <td class="sel"><input type="checkbox" class="rowsel" aria-label="${esc(label(f))} auswählen"${selected.has(f.id) ? ' checked' : ''}></td>
-        <td class="first">${swatch(f)}<span class="fname">${esc(f.farbe || '–')}</span>${isLow(f) ? '<span class="warnmark" title="Mindestbestand erreicht">⚠ knapp</span>' : ''}${isResin() && mhdState(f) ? `<span class="warnmark ${mhdState(f) === 'abgelaufen' ? 'bad' : ''}">⚠ MHD ${mhdState(f)}</span>` : ''}${orderedFor(f) ? `<span class="ordmark" title="Offene Bestellung">📦 +${orderedFor(f)} bestellt</span>` : ''}<span class="m-typ">${esc(f.typ)}</span></td>
+        <td class="first">${swatch(f)}<span class="fname">${esc(f.farbe || '–')}</span>${isLow(f) ? `<span class="warnmark" title="Mindestbestand erreicht">${ic('alert')}knapp</span>` : ''}${isResin() && mhdState(f) ? `<span class="warnmark ${mhdState(f) === 'abgelaufen' ? 'bad' : ''}>${ic('alert')}MHD ${mhdState(f)}</span>` : ''}${orderedFor(f) ? `<span class="ordmark" title="Offene Bestellung">${ic('box')}+${orderedFor(f)} bestellt</span>` : ''}<span class="m-typ">${esc(f.typ)}</span></td>
         <td data-l="Typ" class="col-typ">${esc(f.typ)}</td>
         <td data-l="Sorte" class="col-sorte"><span class="badge">${esc(f.gruppe)}</span></td>
         <td data-l="Hersteller">${esc(f.hersteller || '–')}</td>
@@ -549,7 +551,7 @@
         <td data-l="MHD" class="col-mhd ${mhdState(f)}">${mhdText(f)}</td>
         <td data-l="Lagerort" class="col-lager">${esc(f.lagerort || '–')}</td>
         <td data-l="Bemerkung" class="bem col-bem">${esc(f.bemerkung || '')}${f.durchmesser && f.durchmesser !== 1.75 ? ` <span class="badge">${fmt(f.durchmesser)} mm</span>` : ''}</td>
-        <td class="actions">${isResin() ? '' : `<button class="iconbtn" data-act="use" aria-label="Rolle öffnen / einlegen" title="Rolle öffnen – in Verwendung nehmen"${f.rollen ? '' : ' disabled'}>⏏</button>`}<button class="iconbtn" data-act="order" aria-label="Nachbestellen" title="Nachbestellen">🛒</button><button class="iconbtn" data-act="edit" aria-label="Bearbeiten" title="Bearbeiten">✎</button><button class="iconbtn" data-act="dup" aria-label="Duplizieren" title="Duplizieren">⧉</button><button class="iconbtn del" data-act="del" aria-label="Löschen" title="Löschen">🗑</button></td>
+        <td class="actions">${isResin() ? '' : `<button class="iconbtn" data-act="use" aria-label="Rolle öffnen / einlegen" title="Rolle öffnen – in Verwendung nehmen"${f.rollen ? '' : ' disabled'}>${ic('load')}</button>`}<button class="iconbtn" data-act="order" aria-label="Nachbestellen" title="Nachbestellen">${ic('cart')}</button><button class="iconbtn" data-act="edit" aria-label="Bearbeiten" title="Bearbeiten">${ic('pencil')}</button><button class="iconbtn" data-act="dup" aria-label="Duplizieren" title="Duplizieren">${ic('copy')}</button><button class="iconbtn del" data-act="del" aria-label="Löschen" title="Löschen">${ic('trash')}</button></td>
       </tr>`).join('');
     $('#empty').hidden = list.length > 0;
     const sumR = list.reduce((s, f) => s + f.rollen, 0), sumKg = list.reduce((s, f) => s + gesamt(f), 0);
@@ -691,7 +693,7 @@
 
   function renderSyncInfo() {
     const el = $('#syncInfo'); if (!el) return;
-    $('#aiState').textContent = team.anthropicKey ? '✔ KI-Erkennung ist aktiv.' : 'KI-Erkennung ist nicht eingerichtet – es wird die lokale Texterkennung verwendet.';
+    $('#aiState').textContent = team.anthropicKey ? 'KI-Erkennung ist aktiv.' : 'KI-Erkennung ist nicht eingerichtet – es wird die lokale Texterkennung verwendet.';
     $('#btnAiRemove').hidden = !team.anthropicKey;
     const [, long] = CLOUD_TEXT[sync.state] || ['', ''];
     el.innerHTML = `
@@ -721,7 +723,7 @@
     el.innerHTML = `<select name="${field}__sel">
         ${optional ? '<option value="">– keine Angabe –</option>' : ''}
         ${opts.map(o => `<option${o === value ? ' selected' : ''}>${esc(o)}</option>`).join('')}
-        <option value="__new"${known ? '' : ' selected'}>➕ Neu …</option>
+        <option value="__new"${known ? '' : ' selected'}>+ Neu …</option>
       </select>
       <input name="${field}__new" placeholder="Neu eingeben" value="${known ? '' : esc(value)}" ${known ? 'hidden' : ''} autocomplete="off">`;
     const sel = el.querySelector('select'), inp = el.querySelector('input');
@@ -802,7 +804,7 @@
     commit({ op: 'delta', id, d }, `${d > 0 ? '+1 ' + u.one : '−1 ' + u.one + ' (verbraucht)'}: ${label(f)}`, d * f.kgProRolle);
     if (navigator.vibrate) navigator.vibrate(12);
     const nf = items().find(x => x.id === id);
-    if (nf && isLow(nf)) toast(`⚠ ${label(nf)}: nur noch ${nf.rollen} ${u.many} – Mindestbestand ${nf.mindestbestand}.`);
+    if (nf && isLow(nf)) toast(`Achtung – ${label(nf)}: nur noch ${nf.rollen} ${u.many} – Mindestbestand ${nf.mindestbestand}.`);
   }
   function removeItem(id) {
     const f = items().find(x => x.id === id); if (!f) return;
@@ -830,7 +832,7 @@
     document.body.classList.toggle('coll-resin', r);
     const L = { rollen: r ? 'Flaschen' : 'Rollen', kgkurz: r ? 'kg/Fl.' : 'kg/Rolle', kglang: r ? 'Inhalt je Flasche (kg bzw. L)' : 'kg je Rolle', mind: `Mindestbestand (${r ? 'Flaschen' : 'Rollen'})` };
     $$('[data-lbl]').forEach(el => { el.textContent = L[el.dataset.lbl]; });
-    $('#btnAdd').textContent = r ? '+ Resin' : '+ Filament';
+    $('#btnAdd').innerHTML = ic('plus') + `<span>${r ? 'Resin' : 'Filament'}</span>`;
     $('#q').placeholder = `Suchen (Typ, Farbe, Hersteller …) in ${r ? 'Resin' : 'Filament'}`;
   }
 
@@ -1139,9 +1141,9 @@
             <label class="n">kg/Rolle<input data-f="kgProRolle" type="number" min="0.05" step="0.05" inputmode="decimal" value="${r.kgProRolle}"></label>
           </div>
           <div class="scan-meta">${swatch({ farbe: r.farbe })}<span class="${ex ? 'match' : 'new'}">${ex ? `→ zu vorhandenem Eintrag (${ex.rollen} Rollen) addieren` : '→ neuer Eintrag'}</span>
-            ${r.codes.length ? `<span class="code" title="${esc(r.codes.join(', '))}">${r.known ? '✔ per Barcode erkannt' : '▮▮ Barcode wird gemerkt'}</span>` : ''}
+            ${r.codes.length ? `<span class="code" title="${esc(r.codes.join(', '))}">${r.known ? ic('check') + 'per Barcode erkannt' : ic('barcode') + 'Barcode wird gemerkt'}</span>` : ''}
             ${r.quelle ? `<small title="${esc(r.quelle)}">„${esc(r.quelle.slice(0, 70))}${r.quelle.length > 70 ? '…' : ''}“</small>` : ''}
-            <button class="iconbtn del" data-del="${i}" aria-label="Zeile entfernen">🗑</button></div>
+            <button class="iconbtn del" data-del="${i}" aria-label="Zeile entfernen">${ic('trash')}</button></div>
         </div>`;
       }).join('');
       const n = this.rows.filter(r => r.use && r.typ).length;
@@ -1243,11 +1245,11 @@
           </div>
           <div class="order-pos">${g.list.map(o => `<div class="opos-item ${o.status}">
             ${katIcon(o)}<span class="t"><b>${o.menge}×</b> ${esc(label(o))}${o.artnr ? ` <button class="artnr" data-copy="${esc(o.artnr)}" title="Art.-Nr. kopieren">Art. ${esc(o.artnr)}</button>` : ''} <small>${o.kat === 'zubehoer' ? 'Zubehör' : fmt(o.kgProRolle) + ' kg'}${o.kat === 'resin' ? ' · Resin' : ''}${o.preis ? ` · ${o.menge > 1 ? `${o.menge} × ${eur(o.preis)} € = ` : ''}<b class="price">${eur(posSum(o))} €</b>` : ''}</small></span>
-            ${o.status === 'offen' ? `<button class="btn ok" data-recv="${esc(o.id)}">✓ Erhalten</button>` : `<span class="done">${o.status === 'erhalten' ? `✓ ${dateDe(o.erhaltenAm)}` : 'storniert'}</span>`}
+            ${o.status === 'offen' ? `<button class="btn ok" data-recv="${esc(o.id)}">${ic('check')}<span>Erhalten</span></button>` : `<span class="done">${o.status === 'erhalten' ? `${ic('check')}${dateDe(o.erhaltenAm)}` : 'storniert'}</span>`}
           </div>`).join('')}</div>
           <div class="row order-actions">
-            ${g.open.length > 1 ? `<button class="btn primary" data-recvall="${esc(g.bid)}">✓ Alles erhalten (${g.open.length})</button>` : ''}
-            ${g.open.length ? `<button class="btn" data-edit="${esc(g.bid)}">✎ Bearbeiten</button>` : `<button class="btn ghost" data-delg="${esc(g.bid)}">Aus Liste entfernen</button>`}
+            ${g.open.length > 1 ? `<button class="btn primary" data-recvall="${esc(g.bid)}">${ic('check')}<span>Alles erhalten (${g.open.length})</span></button>` : ''}
+            ${g.open.length ? `<button class="btn" data-edit="${esc(g.bid)}">${ic('pencil')}<span>Bearbeiten</span></button>` : `<button class="btn ghost" data-delg="${esc(g.bid)}">Aus Liste entfernen</button>`}
           </div></div>`;
       }).join('') : `<p class="empty">${this.filter === 'offen' ? 'Keine offenen Bestellungen.' : 'Keine Bestellungen.'}</p>`;
     },
@@ -1288,7 +1290,7 @@
           <label class="n">Menge<input data-f="menge" type="number" min="1" step="1" inputmode="numeric" value="${p.menge}"></label>
           ${zub ? '' : `<label class="n">kg/${p.kat === 'resin' ? 'Fl.' : 'Rolle'}<input data-f="kgProRolle" type="number" min="0.05" step="0.05" inputmode="decimal" value="${p.kgProRolle}"></label>`}
           <label class="n">Stückpreis €<input data-f="preis" type="number" min="0" step="0.01" inputmode="decimal" value="${p.preis || ''}" placeholder="opt."></label>
-          <button type="button" class="iconbtn del" data-del="${i}" aria-label="Position entfernen">🗑</button>
+          <button type="button" class="iconbtn del" data-del="${i}" aria-label="Position entfernen">${ic('trash')}</button>
           <span class="opos-hint"></span>
         </div>`;
       }).join('');
@@ -1305,7 +1307,7 @@
       if (el) {
         const ex = p.typ ? matchStock(p.kat, p) : null;
         el.className = 'opos-hint ' + (ex || p.kat === 'zubehoer' ? 'match' : 'new');
-        el.textContent = (p.fromShop ? '📝 aus Einkaufsliste · ' : '') + (!p.typ ? '' : p.kat === 'zubehoer' ? '→ wird bei Erhalt abgehakt (kein Lagerbestand)'
+        el.textContent = (p.fromShop ? 'aus Einkaufsliste · ' : '') + (!p.typ ? '' : p.kat === 'zubehoer' ? '→ wird bei Erhalt abgehakt (kein Lagerbestand)'
           : ex ? `→ wird bei Erhalt zu „${label(ex)}“ (${ex.rollen} vorhanden) addiert` : '→ wird bei Erhalt neu angelegt');
       }
       const sum = this.pos.reduce((s, q) => s + posSum(q), 0);
@@ -1414,7 +1416,7 @@
     'Kohlefilter', 'Reinigungsfilament', 'Nitril-Handschuhe', 'FEP-Folie', 'Resin-Wanne', 'Papiertücher', 'Spachtel', 'Seitenschneider',
     'Messschieber', 'Gewindeeinsätze (Heat-Inserts)', 'Magnete', 'Schrauben-Sortiment', 'Ersatzteil'];
   const KAT_OPTS = k => [['filamente', 'Filament'], ['resin', 'Resin'], ['zubehoer', 'Zubehör']].map(([v, t]) => `<option value="${v}"${katOf(k) === v ? ' selected' : ''}>${t}</option>`).join('');
-  const katIcon = o => o.kat === 'zubehoer' ? '<span class="swatch zub" aria-hidden="true">🔧</span>' : swatch(o);
+  const katIcon = o => o.kat === 'zubehoer' ? `<span class="swatch zub" aria-hidden="true">${ic('wrench')}</span>` : swatch(o);
   const sameArticle = (a, b) => katOf(a.kat) === katOf(b.kat) && lc(a.typ) === lc(b.typ) && lc(a.farbe) === lc(b.farbe) && lc(a.hersteller) === lc(b.hersteller);
 
   const Shop = {
@@ -1448,7 +1450,7 @@
       [...this.sel].forEach(id => { if (!L.some(e => e.id === id)) this.sel.delete(id); });
       $('#shopCount').textContent = L.length ? `${L.length} Artikel` : '';
       $('#shopLow').hidden = !low.length;
-      $('#shopLow').textContent = `⚠ ${low.length} knappe${low.length === 1 ? 'n Bestand' : ' Bestände'} übernehmen`;
+      $('#shopLow').innerHTML = `${ic('alert')}${low.length} knappe${low.length === 1 ? 'n Bestand' : ' Bestände'} übernehmen`;
       const order = { filamente: 0, resin: 1, zubehoer: 2 };
       $('#shopList').innerHTML = L.length ? [...L].sort((a, b) => order[a.kat] - order[b.kat] || a.typ.localeCompare(b.typ, 'de')).map(e => `
         <div class="shop-item${this.sel.has(e.id) ? ' sel' : ''}${this.editId === e.id ? ' editing' : ''}" data-id="${esc(e.id)}">
@@ -1457,12 +1459,12 @@
           <button type="button" class="t" data-edit title="Bearbeiten"><b>${e.menge}×</b> ${esc(label(e))}
             ${e.artnr ? ` <span class="artnr" data-copy="${esc(e.artnr)}" title="Art.-Nr. kopieren">Art. ${esc(e.artnr)}</span>` : ''}<small>${e.kat === 'zubehoer' ? 'Zubehör' : e.kat === 'resin' ? 'Resin · ' + fmt(e.kgProRolle) + ' kg' : fmt(e.kgProRolle) + ' kg'}${e.notiz ? ' · ' + esc(e.notiz) : ''}${e.wer ? ' · ' + esc(e.wer) : ''}</small></button>
           <span class="qty"><button type="button" class="iconbtn" data-d="-1" aria-label="Weniger">−</button><button type="button" class="iconbtn" data-d="1" aria-label="Mehr">+</button></span>
-          <button type="button" class="iconbtn del" data-del aria-label="Entfernen" title="Entfernen">🗑</button>
+          <button type="button" class="iconbtn del" data-del aria-label="Entfernen" title="Entfernen">${ic('trash')}</button>
         </div>`).join('') : '<p class="empty small">Die Einkaufsliste ist leer. Oben Artikel eintragen – Filament, Resin oder Zubehör wie Düsen, Druckplatten, IPA …</p>';
       const n = this.sel.size, open = Orders.groups().filter(g => g.open.length);
       $('#shopActions').hidden = !L.length;
-      $('#shopCopy').textContent = n ? `📋 Ausgewählte kopieren` : '📋 Liste kopieren';
-      $('#shopToNew').textContent = n ? `🛒 Ausgewählte bestellen (${n})` : `🛒 Alle bestellen (${L.length})`;
+      $('#shopCopy').innerHTML = ic('copy') + `<span>${n ? 'Ausgewählte kopieren' : 'Liste kopieren'}</span>`;
+      $('#shopToNew').innerHTML = ic('cart') + `<span>${n ? `Ausgewählte bestellen (${n})` : `Alle bestellen (${L.length})`}</span>`;
       $('#shopToOrder').hidden = !open.length;
       $('#shopToOrder').innerHTML = `<option value="">${n ? `Ausgewählte (${n})` : 'Alle'} zu offener Bestellung …</option>` +
         open.map(g => `<option value="${esc(g.bid)}">${esc(g.h.lieferant || 'Bestellung')}${g.h.bestellnr ? ' · Nr. ' + esc(g.h.bestellnr) : ''} · ${dateDe(g.h.bestellt)}</option>`).join('');
@@ -1493,7 +1495,7 @@
       if (this.editId) {
         const it = normalizeShop({ ...db.einkauf.find(e => e.id === this.editId), ...p });
         commit({ op: 'patch', coll: 'einkauf', id: it.id, fields: it }, `Einkaufsliste geändert: ${it.menge}× ${label(it)}`);
-        this.editId = null; $('#shopSubmit').textContent = '+ Hinzufügen'; $('#shopCancelEdit').hidden = true;
+        this.editId = null; $('#shopSubmit').innerHTML = ic('plus') + '<span>Hinzufügen</span>'; $('#shopCancelEdit').hidden = true;
       } else this.addMany([p]);
       const kat = this.kat(); f.reset(); el.kat.value = kat; el.menge.value = 1; this.updateForm(); el.typ.focus();
     },
@@ -1505,7 +1507,7 @@
       $('#shopSubmit').textContent = 'Speichern'; $('#shopCancelEdit').hidden = false;
       this.render(); $('#shopForm').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); el.typ.focus();
     },
-    cancelEdit() { this.editId = null; const k = this.kat(); $('#shopForm').reset(); $('#shopForm').elements.kat.value = k; $('#shopSubmit').textContent = '+ Hinzufügen'; $('#shopCancelEdit').hidden = true; this.updateForm(); this.render(); },
+    cancelEdit() { this.editId = null; const k = this.kat(); $('#shopForm').reset(); $('#shopForm').elements.kat.value = k; $('#shopSubmit').innerHTML = ic('plus') + '<span>Hinzufügen</span>'; $('#shopCancelEdit').hidden = true; this.updateForm(); this.render(); },
     bind() {
       this.updateForm();
       $('#shopForm').elements.kat.addEventListener('change', () => this.updateForm());
@@ -1567,7 +1569,7 @@
         return `<div class="card printer"><h3>${esc(p.name)} <span class="unit">${p.slots ? `${p.slots} AMS-Plätze` : 'ohne AMS'}${p.ext ? ' + extern' : ''}</span></h3>
           <div class="slots">${slots.map(sl => {
             const u = iu.find(x => x.drucker === p.id && x.slot === sl);
-            if (!u) return `<button class="slot empty" data-p="${esc(p.id)}" data-s="${esc(sl)}"><span class="sl">${esc(sl)}</span><span class="plus">+</span><span class="t">frei</span></button>`;
+            if (!u) return `<button class="slot empty" data-p="${esc(p.id)}" data-s="${esc(sl)}"><span class="sl">${esc(sl)}</span><span class="plus">${ic('plus')}</span><span class="t">frei</span></button>`;
             return `<button class="slot ${u.rest <= 15 ? 'low' : ''}" data-u="${esc(u.id)}" title="${esc(useLabel(u))} – ${u.rest} %">
               <span class="sl">${esc(sl)}</span>${swatch(u).replace('class="swatch', 'class="swatch big')}
               <span class="t">${esc(u.typ)}</span><span class="h">${esc(u.farbe || '')}${u.hersteller ? ' · ' + esc(u.hersteller) : ''}</span>
@@ -1613,7 +1615,7 @@
       $('#useSrcWrap').hidden = false; $('#useSrc').required = true;
       $('#useSrc').innerHTML = (shelf.length ? `<optgroup label="Angebrochen (Regal)">${shelf.map(u => `<option value="u:${esc(u.id)}">${esc(useLabel(u))} – ${u.rest} %</option>`).join('')}</optgroup>` : '')
         + (stock.length ? `<optgroup label="Neue Rolle aus dem Lager öffnen">${stock.map(f => `<option value="f:${esc(f.id)}">${esc(label(f))} · ${fmt(f.kgProRolle)} kg (${f.rollen} im Lager)</option>`).join('')}</optgroup>` : '')
-        + `<optgroup label="Nicht im Lager"><option value="new">＋ Neue Rolle erfassen (nicht im Bestand) …</option></optgroup>`;
+        + `<optgroup label="Nicht im Lager"><option value="new">+ Neue Rolle erfassen (nicht im Bestand) …</option></optgroup>`;
       if (src) $('#useSrc').value = src;
       else if (!shelf.length && !stock.length) $('#useSrc').value = 'new';
       const nf = $('#useForm').elements; nf.nTyp.value = ''; nf.nFarbe.value = ''; nf.nHersteller.value = ''; nf.nKg.value = 1; nf.nStock.checked = true;
@@ -1757,7 +1759,7 @@
         <label>Name<input data-f="name" value="${esc(p.name)}" maxlength="40" required></label>
         <label class="n">AMS-Plätze<input data-f="slots" type="number" min="0" max="16" step="1" inputmode="numeric" value="${p.slots}"></label>
         <label class="toggle"><input type="checkbox" data-f="ext"${p.ext ? ' checked' : ''}> <span>Ext.</span></label>
-        <button type="button" class="iconbtn del" data-del="${i}" aria-label="Drucker entfernen">🗑</button></div>`).join('') || '<p class="hint">Keine Drucker.</p>';
+        <button type="button" class="iconbtn del" data-del="${i}" aria-label="Drucker entfernen">${ic('trash')}</button></div>`).join('') || '<p class="hint">Keine Drucker.</p>';
     },
     save() {
       const list = this.rows.map(normalizePrinter).filter(p => p.name);

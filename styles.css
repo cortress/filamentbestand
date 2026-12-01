@@ -675,6 +675,29 @@ dialog h2 { font-size: 22px; letter-spacing: -.03em; }
 .price { color: #fff; font-weight: 700; }
 .section-title { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
 
+
+/* Outline-Icons (Sprite in index.html): Strich 1.8, runde Enden, übernehmen die Textfarbe */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+svg.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn svg.i { width: 16px; height: 16px; }
+.iconbtn svg.i { width: 16px; height: 16px; }
+.fab svg.i { width: 24px; height: 24px; stroke-width: 2; }
+.fab-2 svg.i { width: 20px; height: 20px; }
+.slot.empty .plus svg.i { width: 16px; height: 16px; stroke-width: 2; }
+.warnmark, .ordmark, .scan-meta .code, .opos-item .done { display: inline-flex; align-items: center; gap: 4px; }
+.warnmark svg.i, .ordmark svg.i, .scan-meta .code svg.i, .opos-item .done svg.i { width: 13px; height: 13px; }
+.h-ic { display: inline-flex; align-items: center; gap: 8px; }
+.h-ic svg.i { width: 18px; height: 18px; color: var(--accent); filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), .55)); }
+.seg-t { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.seg-t svg.i { width: 18px; height: 18px; }
+.swatch.zub { display: inline-grid; place-items: center; width: 18px; height: 18px; color: var(--text-3); box-shadow: none; }
+.swatch.zub svg.i { width: 14px; height: 14px; }
+.from-shop summary { gap: 8px; }
+@media (max-width: 760px) {
+  .iconbtn svg.i { width: 18px; height: 18px; }
+  .bulkbar .btn { gap: 6px; }
+}
+
 /* ---------- Mittlere Breiten (Windows-Laptops mit 125–150 % Skalierung, Tablets) ---------- */
 @media (max-width: 1200px) {
   .topbar { gap: 16px; }
