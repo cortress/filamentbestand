@@ -1,6 +1,6 @@
 # Filamentbestand
 
-Dark-Mode-WebApp zur Erfassung des Filamentbestands unserer 3D-Drucker – gehostet auf **GitHub Pages**,
+Dark-Mode-WebApp im Glow-Design zur Erfassung des Filamentbestands unserer 3D-Drucker – gehostet auf **GitHub Pages**,
 Daten **verschlüsselt** im Repository, **automatischer Sync** zwischen allen Geräten (Windows-PC, Android, iPhone).
 
 ➡ **App:** https://cortress.github.io/filamentbestand/

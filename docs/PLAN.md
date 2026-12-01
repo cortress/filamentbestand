@@ -262,6 +262,18 @@ Bestellpositionen haben zusätzlich `kat: "zubehoer"`. Operationen nutzen `coll:
 
 Getestet (Playwright/Chromium): Desktop 1366×768 und 1400×1000, iPhone 13, Pixel 7 – ohne horizontales Scrollen.
 
+### Design (Glow)
+
+Hausstil „Glow“: Hintergrund `#0B0B0C`, Karten als Verlauf mit feinem Rahmen, **ein** Akzent Grün `#59B233`
+(Headline-Akzent *bestand* kursiv/leicht, aktive Elemente, Status), Haupt-Buttons **weiß** als Pill, sonst Ghost-Pills.
+Licht weich und mehrschichtig (Neon-Glow nur für die Headline am Sperrbildschirm, sonst leiser Panel-/Akzent-Glow).
+Radien als Tokens (Pill 999 · Panel 28 · Karte 20 · klein 12); verschachtelte Rundungen folgen `r_innen = r_außen − Abstand`
+(Dialog 28/20 → Kästen 8; Drucker-Karte 28/16 → AMS-Plätze 12). Schrift *Instrument Sans* (Google Fonts, Fallback System-UI).
+Alle Farben/Radien/Schatten als CSS-Variablen in `styles.css` (`:root`).
+
+**Preise in Bestellungen:** Das Feld heißt *Stückpreis*; Positionswert = Menge × Stückpreis, daraus Bestellsumme und
+Kennzahl „Offener Wert“ (stornierte Positionen zählen nicht).
+
 ## 12. Inbetriebnahme
 
 1. **Pages:** *Settings → Pages → Source: Deploy from a branch → `main` / `(root)`* (eingerichtet).
@@ -311,6 +323,7 @@ Getestet (Playwright/Chromium): Desktop 1366×768 und 1400×1000, iPhone 13, Pix
 | Ausgewählte → neue Bestellung, Rest → offene Bestellung anhängen, Chip „Aus Einkaufsliste“; Liste wird beim Speichern geleert | ✔ |
 | Erhalt: Filament ins Lager (neu/aufgestockt), Zubehör nur abgehakt, Verlauf | ✔ |
 | Neue Rolle (nicht im Lager) in Drucker: Eintrag mit 0 Rollen angelegt, 2. gleiche Rolle ohne Duplikat, ohne Lagereintrag möglich, Pflichtfeld Typ, Rest 75 % bleibt | ✔ Desktop & iPhone |
+| Preise: 4 × 19,99 € + 3 × 5,50 € = 96,46 € in Dialog, Bestellkarte und „Offener Wert“ | ✔ Desktop & iPhone |
 | Art.-Nr.: speichern, Spalte/Handy-Zeile, kopieren, Suche; Übernahme in Bestellung; Erhalt ordnet über Art.-Nr. zu (Typ abweichend benannt → richtiger Eintrag 4 → 5); Einkaufsliste kopieren | ✔ Desktop & iPhone |
 
 Die KI-Erkennung wurde nicht live getestet (kein API-Key in der Testumgebung).

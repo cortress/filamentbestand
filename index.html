@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0f1115">
+  <meta name="theme-color" content="#0B0B0C">
   <meta name="robots" content="noindex, nofollow">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -16,6 +16,9 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,300..800;1,300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,7 +26,7 @@
   <div class="lock" id="lock">
     <form class="lock-card" id="lockForm" autocomplete="on">
       <span class="logo big" aria-hidden="true"></span>
-      <h1>Filamentbestand</h1>
+      <h1 class="glow-text">Filament<em>bestand</em></h1>
       <p class="hint" id="lockMsg">Die Daten sind verschlüsselt. Bitte mit dem Team-Passwort entsperren.</p>
       <label>Dein Name <small class="muted">(erscheint im Verlauf)</small>
         <input name="name" id="lockName" autocomplete="nickname" required maxlength="40" placeholder="z. B. Fabian">
@@ -41,7 +44,7 @@
     <div class="brand">
       <span class="logo" aria-hidden="true"></span>
       <div>
-        <h1>Filamentbestand</h1>
+        <h1>Filament<em>bestand</em></h1>
         <p class="sub" id="subline">Lager für unsere 3D-Drucker</p>
       </div>
     </div>

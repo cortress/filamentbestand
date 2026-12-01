@@ -43,6 +43,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (n, d = 2) => Number(n || 0).toLocaleString('de-DE', { maximumFractionDigits: d });
+  const eur = n => Number(n || 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; };
   const uid = () => 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const gesamt = f => num(f.rollen) * num(f.kgProRolle);
@@ -1201,6 +1202,8 @@
     return db.bestellungen.filter(o => o.status === 'offen' && o.kat === kat && matchStock(kat, o)?.id === f.id).reduce((n, o) => n + o.menge, 0);
   }
   const today = () => new Date().toISOString().slice(0, 10);
+  /** Positionswert: Stückpreis × Menge */
+  const posSum = o => Math.round(num(o.preis) * (num(o.menge) || 1) * 100) / 100;
   const dateDe = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('de-DE') : '–';
 
   const Orders = {
@@ -1216,13 +1219,13 @@
     },
     render() {
       const groups = this.groups(), openG = groups.filter(g => g.open.length), openPos = db.bestellungen.filter(o => o.status === 'offen');
-      const sumOpen = openPos.reduce((s, o) => s + o.preis, 0), overdue = openG.filter(g => g.overdue).length;
+      const sumOpen = openPos.reduce((s, o) => s + posSum(o), 0), overdue = openG.filter(g => g.overdue).length;
       const badge = $('#ordersBadge'); badge.hidden = !openG.length; badge.textContent = openG.length;
       $('#kpiOrders').innerHTML = kpiHtml([
         ['Offen', openG.length], ['Rollen bestellt', openPos.filter(o => o.kat === 'filamente').reduce((n, o) => n + o.menge, 0)],
         ['Flaschen bestellt', openPos.filter(o => o.kat === 'resin').reduce((n, o) => n + o.menge, 0)],
         ['Zubehör bestellt', openPos.filter(o => o.kat === 'zubehoer').reduce((n, o) => n + o.menge, 0)],
-        ['Überfällig', overdue, '', overdue ? 'warn' : ''], ['Offener Wert', fmt(sumOpen, 2), '€']
+        ['Überfällig', overdue, '', overdue ? 'warn' : ''], ['Offener Wert', eur(sumOpen), '€']
       ]);
       const q = lc(this.q);
       const shown = groups
@@ -1230,16 +1233,16 @@
         .filter(g => !q || g.list.some(o => lc([o.lieferant, o.bestellnr, o.typ, o.farbe, o.hersteller, o.bemerkung].join(' ')).includes(q)))
         .sort((a, b) => (b.open.length > 0) - (a.open.length > 0) || String(a.h.erwartet || '9999').localeCompare(String(b.h.erwartet || '9999')) || String(b.h.bestellt).localeCompare(String(a.h.bestellt)));
       $('#orderList').innerHTML = shown.length ? shown.map(g => {
-        const h = g.h, sum = g.list.reduce((s, o) => s + o.preis, 0);
+        const h = g.h, sum = g.list.filter(o => o.status !== 'storniert').reduce((s, o) => s + posSum(o), 0);
         const stateTxt = { offen: 'offen', teilweise: 'teilweise erhalten', erhalten: 'erhalten', storniert: 'storniert' }[g.state];
         return `<div class="card order ${g.state}${g.overdue ? ' overdue' : ''}" data-bid="${esc(g.bid)}">
           <div class="order-head">
             <div><h3>${esc(h.lieferant || 'Bestellung')}${h.bestellnr ? ` <span class="unit">Nr. ${esc(h.bestellnr)}</span>` : ''}</h3>
-              <p class="order-meta">bestellt ${dateDe(h.bestellt)}${h.wer ? ' von ' + esc(h.wer) : ''} · ${g.open.length ? `erwartet <b class="${g.overdue ? 'bad' : ''}">${dateDe(h.erwartet)}${g.overdue ? ' (überfällig)' : ''}</b>` : ''}${sum ? ` · ${fmt(sum, 2)} €` : ''}${h.bemerkung ? ` · ${esc(h.bemerkung)}` : ''}</p></div>
+              <p class="order-meta">bestellt ${dateDe(h.bestellt)}${h.wer ? ' von ' + esc(h.wer) : ''} · ${g.open.length ? `erwartet <b class="${g.overdue ? 'bad' : ''}">${dateDe(h.erwartet)}${g.overdue ? ' (überfällig)' : ''}</b>` : ''}${sum ? ` · ${eur(sum)} €` : ''}${h.bemerkung ? ` · ${esc(h.bemerkung)}` : ''}</p></div>
             <span class="state ${g.state}">${stateTxt}</span>
           </div>
           <div class="order-pos">${g.list.map(o => `<div class="opos-item ${o.status}">
-            ${katIcon(o)}<span class="t"><b>${o.menge}×</b> ${esc(label(o))}${o.artnr ? ` <button class="artnr" data-copy="${esc(o.artnr)}" title="Art.-Nr. kopieren">Art. ${esc(o.artnr)}</button>` : ''} <small>${o.kat === 'zubehoer' ? 'Zubehör' : fmt(o.kgProRolle) + ' kg'}${o.kat === 'resin' ? ' · Resin' : ''}${o.preis ? ` · ${fmt(o.preis, 2)} €` : ''}</small></span>
+            ${katIcon(o)}<span class="t"><b>${o.menge}×</b> ${esc(label(o))}${o.artnr ? ` <button class="artnr" data-copy="${esc(o.artnr)}" title="Art.-Nr. kopieren">Art. ${esc(o.artnr)}</button>` : ''} <small>${o.kat === 'zubehoer' ? 'Zubehör' : fmt(o.kgProRolle) + ' kg'}${o.kat === 'resin' ? ' · Resin' : ''}${o.preis ? ` · ${o.menge > 1 ? `${o.menge} × ${eur(o.preis)} € = ` : ''}<b class="price">${eur(posSum(o))} €</b>` : ''}</small></span>
             ${o.status === 'offen' ? `<button class="btn ok" data-recv="${esc(o.id)}">✓ Erhalten</button>` : `<span class="done">${o.status === 'erhalten' ? `✓ ${dateDe(o.erhaltenAm)}` : 'storniert'}</span>`}
           </div>`).join('')}</div>
           <div class="row order-actions">
@@ -1284,7 +1287,7 @@
           <label>Art.-Nr.<input data-f="artnr" value="${esc(p.artnr || '')}" autocomplete="off"></label>
           <label class="n">Menge<input data-f="menge" type="number" min="1" step="1" inputmode="numeric" value="${p.menge}"></label>
           ${zub ? '' : `<label class="n">kg/${p.kat === 'resin' ? 'Fl.' : 'Rolle'}<input data-f="kgProRolle" type="number" min="0.05" step="0.05" inputmode="decimal" value="${p.kgProRolle}"></label>`}
-          <label class="n">Preis €<input data-f="preis" type="number" min="0" step="0.01" inputmode="decimal" value="${p.preis || ''}" placeholder="opt."></label>
+          <label class="n">Stückpreis €<input data-f="preis" type="number" min="0" step="0.01" inputmode="decimal" value="${p.preis || ''}" placeholder="opt."></label>
           <button type="button" class="iconbtn del" data-del="${i}" aria-label="Position entfernen">🗑</button>
           <span class="opos-hint"></span>
         </div>`;
@@ -1305,8 +1308,9 @@
         el.textContent = (p.fromShop ? '📝 aus Einkaufsliste · ' : '') + (!p.typ ? '' : p.kat === 'zubehoer' ? '→ wird bei Erhalt abgehakt (kein Lagerbestand)'
           : ex ? `→ wird bei Erhalt zu „${label(ex)}“ (${ex.rollen} vorhanden) addiert` : '→ wird bei Erhalt neu angelegt');
       }
-      const sum = this.pos.reduce((s, q) => s + num(q.preis), 0);
-      $('#orderSum').textContent = `${this.pos.length} Position(en)${sum ? ` · Summe ${fmt(sum, 2)} €` : ''}`;
+      const sum = this.pos.reduce((s, q) => s + posSum(q), 0);
+      $('#orderSum').textContent = `${this.pos.length} Position(en)${sum ? ` · Summe ${eur(sum)} € (Menge × Stückpreis)` : ''}`;
+      if (el && p.preis && p.menge > 1) el.textContent += ` · ${p.menge} × ${eur(p.preis)} € = ${eur(posSum(p))} €`;
     },
     save() {
       const f = $('#orderForm');
