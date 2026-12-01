@@ -264,8 +264,8 @@ Getestet (Playwright/Chromium): Desktop 1366×768 und 1400×1000, iPhone 13, Pix
 
 ### Design (Glow)
 
-Hausstil „Glow“: Hintergrund `#0B0B0C`, Karten als Verlauf mit feinem Rahmen, **ein** Akzent Grün `#59B233`
-(Headline-Akzent *bestand* kursiv/leicht, aktive Elemente, Status), Haupt-Buttons **weiß** als Pill, sonst Ghost-Pills.
+Hausstil „Glow“: Hintergrund `#0B0B0C`, Karten als Verlauf mit feinem Rahmen, **ein** Akzent – hier **Orange `#FF8A3D`** (statt des Glow-Standardgrüns)
+(Headline-Akzent *bestand* kursiv/leicht, aktive Elemente, Neon-Glow); Erfolgs-Zustände (synchron, erhalten, Zugänge) bleiben grün `#3ECF8E`, Haupt-Buttons **weiß** als Pill, sonst Ghost-Pills.
 Licht weich und mehrschichtig (Neon-Glow nur für die Headline am Sperrbildschirm, sonst leiser Panel-/Akzent-Glow).
 Radien als Tokens (Pill 999 · Panel 28 · Karte 20 · klein 12); verschachtelte Rundungen folgen `r_innen = r_außen − Abstand`
 (Dialog 28/20 → Kästen 8; Drucker-Karte 28/16 → AMS-Plätze 12). Schrift *Instrument Sans* (Google Fonts, Fallback System-UI).
